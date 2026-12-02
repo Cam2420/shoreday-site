@@ -1843,3 +1843,24 @@
     transform: none;
   }
 }
+
+/* Focused homepage offer test: keep the offer and price readable on phones. */
+.home.home-offer-preview .hero .hero-human {
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 38rem;
+}
+.home.home-offer-preview .hero-offer-price,
+.home.home-offer-preview .hero-offer-detail,
+.home.home-offer-preview .hero-offer-terms {
+  margin: 0;
+  color: #fff;
+}
+.home.home-offer-preview .hero-offer-price { font-size: 1.05rem; }
+.home.home-offer-preview .hero-offer-detail { font-size: 0.95rem; line-height: 1.5; }
+.home.home-offer-preview .hero-offer-terms { font-size: 0.82rem; line-height: 1.5; margin-top: 0.5rem; }
+.home.home-offer-preview .hero-cta-stack { margin-bottom: 0.85rem; }
+@media (max-width: 760px) {
+  .home.home-offer-preview .hero .hero-human { font-size: 0.95rem; }
+  .home.home-offer-preview .hero-primary-cta { width: 100%; }
+}
