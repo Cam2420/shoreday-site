@@ -90,23 +90,21 @@ export default function Home() {
               </p>
               <h1 id="home-title">Find out what fits in your Nassau port day.</h1>
               <p className="hero-human">
-                Tell ShoreDay what your group would enjoy and your ship’s official
-                all-aboard time. Get a personal plan in WhatsApp with places to go,
-                estimated time for each stop and a time to head back.
+                Get a personal plan around your interests, budget and ship’s
+                all-aboard time.
               </p>
               <div className="hero-cta-stack">
                 <WhatsAppCta surface="home_hero" className="hero-primary-cta">
-                  Plan my Nassau day in WhatsApp
+                  Plan my day in WhatsApp
                 </WhatsAppCta>
                 <p className="hero-offer-price"><strong>$9.99 once for your whole group.</strong></p>
                 <p className="hero-offer-detail">
-                  Includes your personal plan, a downloadable Nassau Playbook
-                  and help in the chat through your port day.
+                  Your plan + offline Playbook + chat help through your port day.
                 </p>
                 <p className="hero-offer-detail">Free to ask how it works.</p>
               </div>
               <p className="hero-offer-terms">
-                One WhatsApp number · One Nassau port call. Food, rides and tours cost extra.
+                One WhatsApp number · One Nassau port call. Activities, food and rides cost extra.
               </p>
               <p className="hero-offer-terms">
                 Automated assistance. Human help daily 12–5 PM ET.
