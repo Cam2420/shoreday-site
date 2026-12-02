@@ -47,14 +47,30 @@ const nextConfig: NextConfig = {
         destination: "/nassau-survival-card",
         permanent: true,
       },
-      // Short social bio links → the Nassau planner, pre-tagged with UTM
-      // attribution so TikTok vs Instagram is separable and top-of-funnel
-      // arrivals are measurable. `permanent: false` (307): never cached by the
-      // browser, so campaign params can be retargeted later without stale hops.
+      // Retire the free planner journey while keeping previously shared links
+      // useful. These redirects run before the legacy pages can render.
+      // Incoming query parameters are retained for campaign attribution.
+      {
+        source: "/nassau",
+        destination: "/#top",
+        permanent: false,
+      },
+      {
+        source: "/nassau/plan",
+        destination: "/#top",
+        permanent: false,
+      },
+      {
+        source: "/nassau/results/:path*",
+        destination: "/#top",
+        permanent: false,
+      },
+      // Social links now enter the paid WhatsApp Concierge journey. Preserve
+      // existing campaign tags so historical attribution remains comparable.
       {
         source: "/tiktok",
         destination:
-          "/nassau/plan?utm_source=tiktok&utm_medium=social&utm_campaign=nassau_planner_bio",
+          "/?utm_source=tiktok&utm_medium=social&utm_campaign=nassau_planner_bio#top",
         permanent: false,
       },
       // ShoreDay concierge checkout: people go straight to the payment link;
@@ -69,7 +85,7 @@ const nextConfig: NextConfig = {
       {
         source: "/ig",
         destination:
-          "/nassau/plan?utm_source=instagram&utm_medium=social&utm_campaign=nassau_planner_bio",
+          "/?utm_source=instagram&utm_medium=social&utm_campaign=nassau_planner_bio#top",
         permanent: false,
       },
     ];

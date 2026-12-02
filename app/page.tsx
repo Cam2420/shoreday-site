@@ -53,7 +53,7 @@ const FEATURES = [
 
 export default function Home() {
   return (
-    <div className="home marketing" id="top">
+    <div className="home marketing home-offer-preview" id="top">
       <HomeAnalytics />
       <OfferSchema />
       <a className="skip-link" href="#content">
@@ -86,18 +86,31 @@ export default function Home() {
           <div className="hero-inner">
             <div className="hero-text-content">
               <p className="hero-eyebrow">
-                Booked your cruise? Let’s plan Nassau.
+                Your Nassau day. One chat away.
               </p>
-              <h1 id="home-title">Your Nassau day. One chat away.</h1>
+              <h1 id="home-title">Find out what fits in your Nassau port day.</h1>
               <p className="hero-human">
-                A 24/7 Nassau trained WhatsApp assistant with live support daily
-                12–5 PM ET.
+                Tell ShoreDay what your group would enjoy and your ship’s official
+                all-aboard time. Get a personal plan in WhatsApp with places to go,
+                estimated time for each stop and a time to head back.
               </p>
               <div className="hero-cta-stack">
                 <WhatsAppCta surface="home_hero" className="hero-primary-cta">
-                  Start in WhatsApp
+                  Plan my Nassau day in WhatsApp
                 </WhatsAppCta>
+                <p className="hero-offer-price"><strong>$9.99 once for your whole group.</strong></p>
+                <p className="hero-offer-detail">
+                  Includes your personal plan, a downloadable Nassau Playbook
+                  and help in the chat through your port day.
+                </p>
+                <p className="hero-offer-detail">Free to ask how it works.</p>
               </div>
+              <p className="hero-offer-terms">
+                One WhatsApp number · One Nassau port call. Food, rides and tours cost extra.
+              </p>
+              <p className="hero-offer-terms">
+                Automated assistance. Human help daily 12–5 PM ET.
+              </p>
             </div>
             <aside className="port-control" aria-labelledby="hero-offer-title">
               <p className="port-control-kicker">One chat. Your whole day.</p>
