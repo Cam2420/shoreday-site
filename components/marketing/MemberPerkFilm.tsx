@@ -22,9 +22,9 @@ export default function MemberPerkFilm() {
     <video
       ref={player}
       className="perk-film"
-      aria-label="Clear boat and swimming pigs tour in Nassau"
-      src={nearViewport ? "/videos/under-the-blue-pigs-and-logo.mp4" : undefined}
-      poster={nearViewport ? "/images/shoreday/under-the-blue/pigs-and-logo-poster.webp" : undefined}
+      aria-label="Clear Boat Bahamas tour in Nassau with snorkeling and swimming pigs"
+      src={nearViewport ? "/videos/clear-boat-bahamas-29-seconds.mp4" : undefined}
+      poster={nearViewport ? "/images/shoreday/clear-boat-bahamas-poster.webp" : undefined}
       autoPlay
       muted
       loop

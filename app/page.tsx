@@ -239,8 +239,11 @@ export default function Home() {
               className="wa-button"
               message="Hi ShoreDay, I want the Clear Boat Bahamas member deal"
             >
-              Get ShoreDay ($9.99)
+              Save 15% with ShoreDay
             </WhatsAppCta>
+            <p className="text-center text-sm">
+              <em>Get your discount code with ShoreDay Concierge for <span className="whitespace-nowrap">$9.99 per group.</span></em>
+            </p>
             <a className="text-link" href="https://clearboatbahamas.com/tour-schedule/" target="_blank" rel="noopener sponsored">
               See tour times
             </a>
