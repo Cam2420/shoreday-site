@@ -1,27 +1,17 @@
-import type { Metadata } from "next";
-import { BreadcrumbSchema } from "@/components/marketing/StructuredData";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbSchema, WebPageSchema } from "@/components/marketing/StructuredData";
 import { MEDIA_PRIVACY_COPY } from "@/data/shoreday";
 import "../legal.css";
 
-export const metadata: Metadata = {
-  title: { absolute: "ShoreDay – Privacy Policy" },
-  description:
-    "How VMAManagement LLC (ShoreDay) collects, uses, and protects your personal information.",
-  alternates: { canonical: "/privacy" },
-  openGraph: {
-    title: "ShoreDay – Privacy Policy",
-    description:
-      "How VMAManagement LLC (ShoreDay) collects, uses, and protects your personal information.",
-    url: "/privacy",
-    siteName: "ShoreDay",
-    type: "website",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
-  },
-};
+const title = "Privacy Policy for the ShoreDay App and WhatsApp";
+const description =
+  "See what ShoreDay collects when you use the app or WhatsApp concierge, how it handles your photos and voice notes, and how to request deletion.";
+export const metadata = pageMetadata(title, description, "/privacy");
 
 export default function PrivacyPolicy() {
   return (
     <main className="legal">
+      <WebPageSchema title={title} description={description} path="/privacy" />
       <BreadcrumbSchema title="Privacy Policy" path="/privacy" />
       <h1>ShoreDay Privacy Policy</h1>
       <p>

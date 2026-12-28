@@ -2,6 +2,8 @@ import type { Faq } from "./shoreday";
 import { MEDIA_PRIVACY_COPY, PURCHASER_APP_ACCESS_COPY } from "./shoreday";
 export type Guide = {
   slug: string;
+  datePublished: string;
+  dateModified: string;
   title: string;
   description: string;
   h1: string;
@@ -18,6 +20,8 @@ export type Guide = {
 export const GUIDES: Guide[] = [
   {
     slug: "nassau-cruise-app",
+    datePublished: "2026-10-21",
+    dateModified: "2026-10-21",
     title: "Nassau Cruise App: One WhatsApp Chat | ShoreDay",
     description:
       "Your Nassau cruise app can be a WhatsApp chat. Keep your plan, PDF, voice notes and photo answers together. $9.99 once for your whole group.",
@@ -93,9 +97,11 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "nassau-cruise-port-walking-distance",
-    title: "Walking From Nassau Cruise Port: Queen’s Staircase or Junkanoo Beach?",
+    datePublished: "2026-10-21",
+    dateModified: "2026-11-10",
+    title: "Nassau Cruise Port Walks to the Beach or Queen’s Staircase",
     description:
-      "Compare walks from Nassau Cruise Port to Queen’s Staircase and Junkanoo Beach. See walking estimates, time to spend at each stop and what to allow for the return.",
+      "Queen’s Staircase and Junkanoo Beach are each about a 13-minute walk from the port exit. Compare time at each stop and plan your walk back.",
     h1: "Things to do near Nassau cruise port, within walking distance.",
     keyword: "things to do near nassau cruise port walking distance",
     eyebrow: "A day on foot, at your pace",
@@ -158,6 +164,8 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "nassau-all-aboard-time",
+    datePublished: "2026-10-21",
+    dateModified: "2026-10-21",
     title: "What Time Do I Need to Be Back on the Ship in Nassau?",
     description:
       "Understand Nassau all-aboard, back-at-pier and leave-by times. Work backward from your ship’s own deadline. $9.99 once for your whole group.",
@@ -231,6 +239,8 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "nassau-cruise-with-kids",
+    datePublished: "2026-10-21",
+    dateModified: "2026-10-21",
     title: "Nassau Cruise Port With Kids | ShoreDay",
     description:
       "Build a Nassau cruise port day around your kids’ ages, walking preferences and ship’s return time. $9.99 once for your whole group.",
@@ -302,6 +312,8 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "is-nassau-worth-getting-off-the-ship",
+    datePublished: "2026-10-21",
+    dateModified: "2026-10-21",
     title: "Is It Worth Getting Off the Ship in Nassau? | ShoreDay",
     description:
       "First Nassau visit or repeat cruise? Choose a short day for your interests, group and ship’s clock. $9.99 once for your whole group.",
@@ -364,6 +376,8 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "nassau-cash-or-card",
+    datePublished: "2026-10-21",
+    dateModified: "2026-10-21",
     title: "How Much Cash Do I Need in Nassau? | ShoreDay",
     description:
       "Plan Nassau spending around food, rides and tours. Ask about payment, extra charges and menu photos. $9.99 once for your whole group.",

@@ -3,12 +3,12 @@ import Link from "next/link";
 import type { Guide } from "@/data/guides";
 import type { ShipGuide } from "@/data/ships";
 import { INDEPENDENCE } from "@/data/cruise-lines";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/data/shoreday";
+import { APP_STORE_URL, PLAY_STORE_URL, SITE_URL } from "@/data/shoreday";
 import HomeAnalytics from "@/app/HomeAnalytics";
 import WhatsAppCta from "@/app/WhatsAppCta";
 import StickyWhatsAppCta from "@/app/StickyWhatsAppCta";
 import ShoreDayWordmark from "@/components/brand/ShoreDayWordmark";
-import { BreadcrumbSchema } from "./StructuredData";
+import StructuredData, { BreadcrumbSchema } from "./StructuredData";
 import FaqList from "./FaqList";
 import GuideLinks from "./GuideLinks";
 import FinalCta from "./FinalCta";
@@ -28,6 +28,25 @@ export default function GuidePage({
   return (
     <div className="home marketing guide-page">
       <HomeAnalytics />
+      <StructuredData
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          url: SITE_URL + path,
+          mainEntityOfPage: SITE_URL + path,
+          headline: guide.title,
+          description: guide.description,
+          author: {
+            "@type": "Organization",
+            "@id": SITE_URL + "/#organization",
+            name: "ShoreDay",
+            url: SITE_URL,
+          },
+          publisher: { "@id": SITE_URL + "/#organization" },
+          datePublished: guide.datePublished,
+          dateModified: guide.dateModified,
+        }}
+      />
       <BreadcrumbSchema title={ship ? ship.ship : guide.title} path={path} />
       <a className="skip-link" href="#content">
         Skip to content

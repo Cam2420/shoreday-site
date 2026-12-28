@@ -1,6 +1,21 @@
 import type { NextConfig } from "next";
 import { PAYMENT_LINK_URL, PREVIEW_BOT_UA } from "./lib/checkout";
 
+// Collect violations before enforcing resource restrictions. Keep the
+// framing and MIME protections active during the observation period.
+const reportPolicy = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'none'",
+  "script-src 'self' 'unsafe-inline' https://www.redditstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: https://*.tacdn.com https://*.reddit.com",
+  "connect-src 'self' https://*.reddit.com https://*.mixpanel.com",
+  "report-uri /api/csp-report",
+  "report-to csp",
+].join("; ");
+
 const nextConfig: NextConfig = {
   images: {
     qualities: [40, 75],
@@ -92,6 +107,16 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Reporting-Endpoints", value: 'csp="/api/csp-report"' },
+          { key: "Content-Security-Policy-Report-Only", value: reportPolicy },
+        ],
+      },
       {
         // Apple App Site Association must be served as JSON without a file
         // extension. This sets the correct Content-Type for the static file

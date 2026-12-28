@@ -13,7 +13,7 @@ import {
   categoryBySlug,
   entriesInCategory,
 } from "@/data/nassau-directory";
-import { pageMetadata } from "@/lib/seo";
+import { directoryTitle, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -28,7 +28,11 @@ export async function generateMetadata({
   const category = categoryBySlug(slug);
   if (!category) notFound();
   return pageMetadata(
-    `${category.name} in Nassau: Cruise Visitor Guide | ShoreDay`,
+    directoryTitle(
+      category.name,
+      " in Nassau: Cruise Visitor Guide",
+      "searchTitle" in category ? category.searchTitle : undefined,
+    ),
     category.description,
     `${DIRECTORY_PATH}/${category.slug}`,
   );

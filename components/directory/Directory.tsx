@@ -11,7 +11,7 @@ import {
   DIRECTORY_CATEGORIES,
   DIRECTORY_GUIDES,
   DIRECTORY_PATH,
-  DIRECTORY_CHECKED_ON,
+  directoryModified,
   categoryBySlug,
   entryPath,
   mapsUrl,
@@ -112,12 +112,13 @@ export function DirectorySchema({
             ),
           },
           {
-            "@type": place ? "WebPage" : "CollectionPage",
+            "@type": place ? "WebPage" : ["WebPage", "CollectionPage"],
+            headline: title,
             "@id": SITE_URL + path,
             url: SITE_URL + path,
             name: title,
             description,
-            dateModified: DIRECTORY_CHECKED_ON,
+            dateModified: directoryModified(place),
             inLanguage: "en",
             ...(place
               ? {

@@ -39,6 +39,11 @@ export function OfferSchema() {
             "@type": "Organization",
             "@id": `${SITE_URL}/#organization`,
             name: "ShoreDay",
+            sameAs: [
+              "https://www.facebook.com/shoredayapp/",
+              "https://www.tiktok.com/@shoredayapp",
+              "https://www.instagram.com/shoreday_app/",
+            ],
             legalName: "VMAManagement LLC",
             url: SITE_URL,
             logo: `${SITE_URL}/shoreday_icon.png`,
@@ -71,6 +76,22 @@ export function OfferSchema() {
             publisher: { "@id": `${SITE_URL}/#organization` },
           },
         ],
+      }}
+    />
+  );
+}
+export function WebPageSchema({
+  title, description, path,
+}: { title: string; description: string; path: string }) {
+  return (
+    <StructuredData
+      data={{
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        url: SITE_URL + path,
+        name: title,
+        headline: title,
+        description,
       }}
     />
   );

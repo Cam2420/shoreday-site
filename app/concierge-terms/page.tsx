@@ -1,28 +1,16 @@
-import type { Metadata } from "next";
-import { BreadcrumbSchema } from "@/components/marketing/StructuredData";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbSchema, WebPageSchema } from "@/components/marketing/StructuredData";
 import "../legal.css";
 
 const title = "ShoreDay Nassau Concierge — Terms";
 const description =
-  "What the $9.99 ShoreDay Nassau Concierge includes, refunds, and support.";
-
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: "/concierge-terms" },
-  openGraph: {
-    title,
-    description,
-    url: "/concierge-terms",
-    siteName: "ShoreDay",
-    type: "website",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
-  },
-};
+  "See what $9.99 covers for your group on one Nassau port call, when you can get a refund and how to reach ShoreDay in WhatsApp.";
+export const metadata = pageMetadata(title, description, "/concierge-terms");
 
 export default function ConciergeTerms() {
   return (
     <main className="legal">
+      <WebPageSchema title={title} description={description} path="/concierge-terms" />
       <BreadcrumbSchema title="Concierge Terms" path="/concierge-terms" />
       <h1>ShoreDay Nassau Concierge — Terms</h1>
 

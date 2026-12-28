@@ -17,7 +17,7 @@ import {
   entryPath,
 } from "@/data/nassau-directory";
 import { DIRECTORY_IMAGES } from "@/data/nassau-directory-images";
-import { pageMetadata } from "@/lib/seo";
+import { directoryTitle, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -33,8 +33,8 @@ export async function generateMetadata({
   if (!entry) notFound();
   const photo = entry.image ? DIRECTORY_IMAGES[entry.image] : undefined;
   return pageMetadata(
-    `${entry.name}, Nassau: Plan Your Visit | ShoreDay`,
-    entry.description,
+    directoryTitle(entry.name, ", Nassau: Plan Your Visit", entry.searchTitle),
+    entry.searchDescription ?? entry.description,
     entryPath(entry),
     photo
       ? {

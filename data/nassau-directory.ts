@@ -1,7 +1,12 @@
 import records from "./nassau-directory.json";
 
 export const DIRECTORY_PATH = "/things-to-do-in-nassau";
-export const DIRECTORY_CHECKED_ON = "2026-10-24";
+// The directory launched in 294257b. Keep content revisions separate
+// from source checks and from the time a build runs.
+export const DIRECTORY_PUBLISHED = "2026-10-25";
+export function directoryModified(record?: { dateModified?: string; slug: string }) {
+  return record?.dateModified ?? DIRECTORY_PUBLISHED;
+}
 
 export const DIRECTORY_CATEGORIES = [
   {
@@ -9,7 +14,7 @@ export const DIRECTORY_CATEGORIES = [
     name: "Beaches",
     short: "A little time by the water",
     description:
-      "Compare Nassau and Paradise Island beaches by location, access and the journey from your cruise port.",
+      "Compare beaches in Nassau and on Paradise Island. Check where to enter, which stops need a ride and how much time to allow on the sand.",
     intro:
       "Choose the journey as carefully as the beach. Start with how you will get there and back, then check access and conditions on the day.",
     icon: "sun",
@@ -19,7 +24,7 @@ export const DIRECTORY_CATEGORIES = [
     name: "Food & drink",
     short: "Find your Nassau lunch",
     description:
-      "Explore Nassau restaurants, Bahamian food stops and tastings with practical notes for cruise visitors.",
+      "Choose a lunch stop near Nassau cruise port, compare Arawak Cay restaurants or make time for a rum or chocolate tasting downtown.",
     intro:
       "Make room for a meal you will remember. Check the branch, service times and reservation requirements before building your day around a table.",
     icon: "cup",
@@ -29,13 +34,14 @@ export const DIRECTORY_CATEGORIES = [
     name: "History & culture",
     short: "Look a little closer",
     description:
-      "Discover Nassau museums, forts and historic landmarks, with location and access notes for your port day.",
+      "Plan a Nassau history walk from Queen’s Staircase to Fort Fincastle. Check access, museum locations and how long to spend at each stop.",
     intro:
       "Nassau’s history is part of its streets, buildings and museums. Pick a stop that leaves you time to look, read and explore at your own pace.",
     icon: "arch",
   },
   {
     slug: "outdoor-adventure",
+    searchTitle: "Nassau Waterparks and Outdoor Adventures",
     name: "Outdoor & adventure",
     short: "Make a day of it",
     description:
@@ -56,16 +62,18 @@ export const DIRECTORY_CATEGORIES = [
   },
   {
     slug: "nightlife",
+    searchTitle: "Nassau Bars and Evening Stops for Cruisers",
     name: "Bars & evening spots",
     short: "For a later stay",
     description:
-      "Explore Nassau cocktail bars and lively venues, with planning notes for evening and overnight visitors.",
+      "In Nassau for the evening? Compare Señor Frog’s on the waterfront with cocktails at Bon Vivants and plan around your ship’s all-aboard time.",
     intro:
       "Evening plans need an evening port call. Check your ship’s all-aboard time first; some venues also offer daytime food or café service.",
     icon: "moon",
   },
   {
     slug: "events",
+    searchTitle: "Nassau Events and Festivals for Cruise Visitors",
     name: "Events & festivals",
     short: "See what lines up",
     description:
@@ -91,6 +99,9 @@ export type DirectoryEntry = {
   categories: DirectoryCategorySlug[];
   area: string;
   description: string;
+  dateModified?: string;
+  searchTitle?: string;
+  searchDescription?: string;
   gettingThere: string;
   visitSuggestion: string;
   cost: string;

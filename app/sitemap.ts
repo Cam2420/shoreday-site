@@ -7,20 +7,26 @@ import {
   DIRECTORY_CATEGORIES,
   PLACE_ENTRIES,
   entryPath,
+  directoryModified,
 } from "@/data/nassau-directory";
 export default function sitemap(): MetadataRoute.Sitemap {
   // Only canonical, indexable public pages; retain existing funnel noindex rules.
+  // Editorial dates from the published source. Update the affected record
+  // when its content changes, never on an unrelated rebuild.
+  const page = (path: string, lastModified: string) => ({
+    url: SITE_URL + path, lastModified,
+  });
   return [
-    "",
-    ...GUIDES.map((g) => `/${g.slug}`),
-    ...SHIP_GUIDES.map((g) => `/ships/${g.slug}`),
-    "/concierge-terms",
-    "/privacy",
-    "/terms",
-    DIRECTORY_PATH,
-    ...DIRECTORY_CATEGORIES.map(
-      (category) => `${DIRECTORY_PATH}/${category.slug}`,
+    page("", "2026-12-15"), // Homepage video and offer, 2a7f1d9
+    ...GUIDES.map((g) => page("/" + g.slug, g.dateModified)),
+    ...SHIP_GUIDES.map((g) => page("/ships/" + g.slug, g.dateModified)),
+    page("/concierge-terms", "2026-10-21"),
+    page("/privacy", "2026-10-20"),
+    page("/terms", "2026-04-22"),
+    page(DIRECTORY_PATH, directoryModified()),
+    ...DIRECTORY_CATEGORIES.map((category) =>
+      page(DIRECTORY_PATH + "/" + category.slug, directoryModified(category)),
     ),
-    ...PLACE_ENTRIES.map(entryPath),
-  ].map((path) => ({ url: SITE_URL + path }));
+    ...PLACE_ENTRIES.map((entry) => page(entryPath(entry), directoryModified(entry))),
+  ];
 }

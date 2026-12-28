@@ -1,26 +1,16 @@
-import type { Metadata } from "next";
-import { BreadcrumbSchema } from "@/components/marketing/StructuredData";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbSchema, WebPageSchema } from "@/components/marketing/StructuredData";
 import "../legal.css";
 
-export const metadata: Metadata = {
-  title: { absolute: "ShoreDay – Terms of Service" },
-  description:
-    "The Terms of Service governing your use of the ShoreDay app by VMAManagement LLC.",
-  alternates: { canonical: "/terms" },
-  openGraph: {
-    title: "ShoreDay – Terms of Service",
-    description:
-      "The Terms of Service governing your use of the ShoreDay app by VMAManagement LLC.",
-    url: "/terms",
-    siteName: "ShoreDay",
-    type: "website",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
-  },
-};
+const title = "Terms of Service for the ShoreDay Cruise App";
+const description =
+  "Read the ShoreDay app terms for subscriptions, automatic renewals and account use. Learn what to check before relying on an AI itinerary.";
+export const metadata = pageMetadata(title, description, "/terms");
 
 export default function TermsOfService() {
   return (
     <main className="legal">
+      <WebPageSchema title={title} description={description} path="/terms" />
       <BreadcrumbSchema title="Terms of Service" path="/terms" />
       <h1>ShoreDay Terms of Service</h1>
       <p>
