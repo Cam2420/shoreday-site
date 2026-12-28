@@ -11,8 +11,8 @@ export const SHIP_GUIDES: ShipGuide[] = [
     ship: "Wonder of the Seas",
     line: "Royal Caribbean",
     slug: "wonder-of-the-seas-nassau",
-    datePublished: "2026-10-21",
-    dateModified: "2026-10-21",
+    datePublished: "2026-10-21T00:23:39-04:00",
+    dateModified: "2026-10-21T00:23:39-04:00",
     title: "Wonder of the Seas Nassau Itinerary | ShoreDay",
     description:
       "Plan your Wonder of the Seas Nassau itinerary around your ship’s all-aboard time, group and budget. $9.99 once for your whole group.",
@@ -76,8 +76,8 @@ export const SHIP_GUIDES: ShipGuide[] = [
     ship: "Disney Wish",
     line: "Disney Cruise Line",
     slug: "disney-wish-nassau",
-    datePublished: "2026-10-21",
-    dateModified: "2026-10-21",
+    datePublished: "2026-10-21T00:23:39-04:00",
+    dateModified: "2026-10-21T00:23:39-04:00",
     title: "Disney Wish Nassau Itinerary | ShoreDay",
     description:
       "Plan your Disney Wish Nassau itinerary with children’s ages, walking preferences and return time in mind. $9.99 once for your whole group.",
@@ -141,8 +141,8 @@ export const SHIP_GUIDES: ShipGuide[] = [
     ship: "MSC Seaside",
     line: "MSC Cruises",
     slug: "msc-seaside-nassau",
-    datePublished: "2026-10-21",
-    dateModified: "2026-10-21",
+    datePublished: "2026-10-21T00:23:39-04:00",
+    dateModified: "2026-10-21T00:23:39-04:00",
     title: "MSC Seaside Nassau Itinerary | ShoreDay",
     description:
       "Shape your MSC Seaside Nassau itinerary around local food, a walk or a beach and your ship’s return time. $9.99 once for your whole group.",

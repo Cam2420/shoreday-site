@@ -35,6 +35,7 @@ export default function GuidePage({
           url: SITE_URL + path,
           mainEntityOfPage: SITE_URL + path,
           headline: guide.title,
+          image: SITE_URL + (guide.articleImage ?? "/images/shoreday/nassau/hero-nassau-aerial.webp"),
           description: guide.description,
           author: {
             "@type": "Organization",

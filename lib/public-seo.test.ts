@@ -17,8 +17,11 @@ describe("public search metadata", () => {
     }
     for (const guide of [...GUIDES, ...SHIP_GUIDES]) {
       const path = ("ship" in guide ? "/ships/" : "/") + guide.slug;
-      expect(dates.get(SITE_URL + path)).toBe(guide.dateModified);
-      expect(guide.datePublished <= guide.dateModified).toBe(true);
+      expect(dates.get(SITE_URL + path)).toBe(guide.dateModified.slice(0, 10));
+      for (const stamp of [guide.datePublished, guide.dateModified]) {
+        expect(stamp).toMatch(/T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/);
+      }
+      expect(Date.parse(guide.datePublished)).toBeLessThanOrEqual(Date.parse(guide.dateModified));
     }
   });
 

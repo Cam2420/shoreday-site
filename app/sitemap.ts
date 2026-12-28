@@ -14,7 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Editorial dates from the published source. Update the affected record
   // when its content changes, never on an unrelated rebuild.
   const page = (path: string, lastModified: string) => ({
-    url: SITE_URL + path, lastModified,
+    url: SITE_URL + path,
+    lastModified: lastModified.slice(0, 10),
   });
   return [
     page("", "2026-12-15"), // Homepage video and offer, 2a7f1d9
