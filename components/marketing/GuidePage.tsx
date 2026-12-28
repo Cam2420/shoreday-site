@@ -103,6 +103,11 @@ export default function GuidePage({
                 {section.paragraphs.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
+                {section.source && (
+                  <a className="underline" href={section.source.url}>
+                    {section.source.label}
+                  </a>
+                )}
                 {section.walkingComparison && <WalkingComparison />}
                 {guide.timing && i === 1 && <TimingExample />}
                 {guide.menu && i === 2 && (
