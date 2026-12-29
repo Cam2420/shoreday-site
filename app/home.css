@@ -551,9 +551,23 @@
   padding: clamp(2rem, 5vw, 4rem) 4% clamp(2rem, 5vw, 4rem) min(50%, 580px);
   text-align: center;
   border-radius: 24px;
-  background: linear-gradient(90deg, transparent 32%, rgba(8, 39, 49, 0.85) 56%, #082731 100%),
-    url("/swimmingpig_bird.jpg") center 40% / cover no-repeat #082731;
+  background: #082731;
   border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.home .tours-photo {
+  object-fit: cover;
+  object-position: center 40%;
+  z-index: -2;
+}
+.home .tours::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent 32%, rgba(8, 39, 49, 0.85) 56%, #082731 100%);
 }
 .home .viator-text {
   margin-bottom: 0.9rem;
@@ -616,8 +630,13 @@
 @media (max-width: 700px) {
   .home .tours {
     padding: 52vw 6% 1.75rem;
-    background: linear-gradient(to bottom, transparent 32vw, #082731 57vw),
-      url("/swimmingpig_bird.jpg") center top / 100% auto no-repeat #082731;
+  }
+  .home .tours-photo {
+    object-fit: contain;
+    object-position: center top;
+  }
+  .home .tours::before {
+    background: linear-gradient(to bottom, transparent 32vw, #082731 57vw);
   }
 }
 

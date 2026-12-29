@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { GUIDE_AUTHOR } from "@/data/author";
 import type { Guide } from "@/data/guides";
 import type { ShipGuide } from "@/data/ships";
 import { INDEPENDENCE } from "@/data/cruise-lines";
@@ -37,12 +38,7 @@ export default function GuidePage({
           headline: guide.title,
           image: SITE_URL + (guide.articleImage ?? "/images/shoreday/nassau/hero-nassau-aerial.webp"),
           description: guide.description,
-          author: {
-            "@type": "Organization",
-            "@id": SITE_URL + "/#organization",
-            name: "ShoreDay",
-            url: SITE_URL,
-          },
+          author: GUIDE_AUTHOR,
           publisher: { "@id": SITE_URL + "/#organization" },
           datePublished: guide.datePublished,
           dateModified: guide.dateModified,
@@ -71,6 +67,7 @@ export default function GuidePage({
           </div>
           <p className="section-kicker">{guide.eyebrow}</p>
           <h1>{guide.h1}</h1>
+          <Link className="author-link" rel="author" href="/author/cam">By Cam</Link>
           <p className="guide-intro">{guide.intro}</p>
           <WhatsAppCta surface="guide_hero" className="wa-button" />
           <p className="section-note">

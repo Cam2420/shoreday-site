@@ -2,6 +2,22 @@
 
 _Status: working decision brief. Evidence labels reflect the two source documents; ShoreDay-specific behavior still needs validation._
 
+## Live website offer (December 28, 2026)
+
+**Hero headline**
+
+First-time cruiser? See what fits in your Nassau port day.
+
+**Subhead**
+
+Get a personal plan around your interests, budget and ship’s all-aboard time.
+
+**One-liner**
+
+For $9.99 once per group, ShoreDay’s automated WhatsApp assistant builds a personal Nassau plan around the ship’s all-aboard time and includes a 17-page offline Playbook. Type HUMAN for Cam, the founder, daily from 12–5 PM ET.
+
+The ShoreDay app is separate. Premium app access for WhatsApp purchasers is coming soon. Chat plans do not transfer automatically.
+
 ## 1) ICP & Segments
 
 **Primary — “The Confident Planner”**

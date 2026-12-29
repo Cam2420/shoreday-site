@@ -9,7 +9,22 @@ export const MEDIA_PRIVACY_COPY =
 export const PURCHASER_APP_ACCESS_COPY =
   "ShoreDay app premium access for the Whatsapp purchaser is coming soon.";
 export type Faq = { q: string; a: string };
+export const PORT_DAY_FAQ: Faq[] = [
+  {
+    q: "We only have a few hours in Nassau. Should we just stay on the ship?",
+    a: "Pick one thing you’d get off for, like a swim at Junkanoo Beach. Count the walk both ways and the time you want back at the pier. If that leaves you ten minutes in the water, skip the trip. You can ask how ShoreDay works before paying for a plan.",
+  },
+  {
+    q: "Do we have to book an excursion just to get some beach time?",
+    a: "No. You can walk to Junkanoo Beach from Nassau Cruise Port. Compare the time you’d actually spend on the sand after transfers with the time you’d have walking there on your own. ShoreDay’s $9.99 covers planning for your group. Chairs, rides and food cost extra.",
+  },
+  {
+    q: "Can I use my plan in Nassau without paying for roaming?",
+    a: "Yes. Save the plan and download the 17-page PDF on Wi-Fi before you leave the ship. Play voice notes once to save them for offline use. New WhatsApp replies and map links need Wi-Fi or mobile data. Check Bahamas rates with your carrier before turning on roaming.",
+  },
+];
 export const HOME_FAQ: Faq[] = [
+  ...PORT_DAY_FAQ,
   {
     q: "Is this AI, or a person?",
     a: "Both. An automated assistant helps with your plan and questions. Type HUMAN to reach Cam, ShoreDay’s founder, daily from 12–5 PM ET. Cam built ShoreDay to help cruise passengers decide what’s worth doing in the few hours they have in Nassau.",
@@ -29,10 +44,6 @@ export const HOME_FAQ: Faq[] = [
   {
     q: "Can I get a refund?",
     a: "Full refund before your personalized plan is sent. After delivery, it is non-refundable unless ShoreDay fails to provide the described service. Request help in the same chat. See Concierge Terms below.",
-  },
-  {
-    q: "Do I need data in port?",
-    a: "New messages need internet. Save your plan and download the PDF beforehand. Play voice notes once on Wi-Fi to replay downloaded notes offline. Check your phone plan’s Bahamas coverage before sailing.",
   },
   {
     q: "Do I need to download anything?",

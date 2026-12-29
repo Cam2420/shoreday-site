@@ -27,6 +27,10 @@ Day shapes include beach and water, a downtown walk, local food and heritage. Pa
 For passengers on Royal Caribbean, Carnival, MSC, Disney, Norwegian, Margaritaville at Sea, Celebrity, Princess, Virgin Voyages, Scenic, TUI and any ship stopping in Nassau. This is a fit list, not an endorsement or fixed sailing schedule.
 
 ## Pages
+- [About ShoreDay](https://shoredayapp.com/about)
+- [Guides by Cam](https://shoredayapp.com/author/cam)
+- [ShoreDay vs. ShoreBound](https://shoredayapp.com/shoreday-vs-shorebound)
+- [ShoreDay vs. PortBrief](https://shoredayapp.com/shoreday-vs-portbrief)
 - [Home](https://shoredayapp.com/)
 - [Nassau cruise app](https://shoredayapp.com/nassau-cruise-app)
 - [Walking from the port](https://shoredayapp.com/nassau-cruise-port-walking-distance)

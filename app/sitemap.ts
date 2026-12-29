@@ -19,9 +19,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   return [
     page("", "2026-12-28"), // Homepage offer, support and pricing revision
+    page("/about", "2026-12-28"),
+    page("/author/cam", "2026-12-28"),
     ...GUIDES.map((g) => page("/" + g.slug, g.dateModified)),
     ...SHIP_GUIDES.map((g) => page("/ships/" + g.slug, g.dateModified)),
-    page("/concierge-terms", "2026-10-21"),
+    page("/concierge-terms", "2026-12-28"),
     page("/privacy", "2026-10-20"),
     page("/terms", "2026-04-22"),
     page(DIRECTORY_PATH, directoryModified()),

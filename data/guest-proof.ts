@@ -7,6 +7,7 @@ export type GuestProof = {
     shipOrSailing: string;
     outcome: string;
     approvedForWebsite: boolean;
+    photo?: { src: string; approvedForWebsite: boolean };
   }[];
 };
 

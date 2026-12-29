@@ -1,5 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbSchema, WebPageSchema } from "@/components/marketing/StructuredData";
+import { PORT_DAY_FAQ } from "@/data/shoreday";
+import FaqList from "@/components/marketing/FaqList";
 import "../legal.css";
 
 const title = "ShoreDay Nassau Concierge — Terms";
@@ -44,6 +46,11 @@ export default function ConciergeTerms() {
         <a href="mailto:support@shoredayapp.com">support@shoredayapp.com</a>. ShoreDay is
         not an emergency service — in an emergency call 919 or 911.
       </p>
+
+      <section className="terms-questions">
+        <h2>Planning your day in Nassau</h2>
+        <FaqList items={PORT_DAY_FAQ} />
+      </section>
 
       <p>Operated by VMAManagement LLC, Miami, Florida.</p>
     </main>

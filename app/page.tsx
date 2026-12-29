@@ -113,16 +113,16 @@ export default function Home() {
               </p>
             </div>
             <aside className="port-control" aria-labelledby="hero-offer-title">
-              <p className="port-control-kicker">One chat. Your whole day.</p>
-              <h2 id="hero-offer-title" className="port-control-title">
-                Step ashore with a plan.
-              </h2>
-              <ul className="hero-offer-list">
-                <li>Your ship’s clock, your group’s pace</li>
-                <li>A 17-page offline Playbook</li>
-                <li>Photo, voice and map answers</li>
-                <li>Help through your Nassau port day</li>
-              </ul>
+              <h2 id="hero-offer-title" className="port-control-kicker">Example WhatsApp plan</h2>
+              <Image
+                className="plan-preview"
+                src="/images/shoreday/chat/example-plan.png"
+                width={574}
+                height={434}
+                sizes="(max-width: 375px) 76vw, 360px"
+                loading="eager"
+                alt="Example plan. Walk to Junkanoo Beach at 9:30 AM. Leave the last stop by 3 PM to reach the pier by 3:30 PM for a 4:30 PM all-aboard."
+              />
               <a href="#one-chat" className="text-link">
                 Take a look inside the chat ↓
               </a>
@@ -193,6 +193,8 @@ export default function Home() {
           <ChatPreview />
         </section>
 
+        <GuestProof />
+
         <section
           className="feature-section section-wrap"
           aria-labelledby="features-title"
@@ -260,6 +262,14 @@ export default function Home() {
         </section>
 
         <section className="tours" aria-labelledby="tours-title">
+          <Image
+            src="/swimmingpig_bird.jpg"
+            alt=""
+            fill
+            sizes="(max-width: 1150px) 94vw, 1080px"
+            className="tours-photo"
+            loading="lazy"
+          />
           <div className="viator-text">
             Excursions via <span>Viator</span>, a Tripadvisor company
           </div>
@@ -335,7 +345,6 @@ export default function Home() {
           </div>
         </section>
 
-        <GuestProof />
         <ExploreNassau />
         <section className="price" id="price" aria-labelledby="price-title">
           <div className="price-head">
@@ -389,11 +398,26 @@ export default function Home() {
           </div>
           <div className="price-cta">
             <p className="founder-note">
-              <strong>Cam, ShoreDay’s founder,</strong> built this service to help you decide what’s worth your time in Nassau.
+              <Link href="/about" className="text-link">About ShoreDay</Link><br />
+              Cam founded ShoreDay to help your group choose what fits between stepping off the ship in Nassau and getting back to the pier.
               Type <strong>HUMAN</strong> in WhatsApp to reach Cam daily from 12–5 PM ET.
             </p>
             <WhatsAppCta surface="home_pricing" className="wa-button">Get my plan – $9.99</WhatsAppCta>
           </div>
+          <aside className="partner-details" aria-label="ShoreDay app and tour partners">
+            <p><a href="https://apps.apple.com/us/app/id6761083487">US App Store</a>
+              <strong>5 out of 5 from 2 ratings</strong>
+              For the separate ShoreDay app, as of December 28, 2026. <a href="#app">See both app stores</a>
+            </p>
+            <p><a href="#member-perk">Clear Boat Bahamas</a>
+              <strong>15% off the clear boat tour</strong>
+              Partner offer listed since November 2026.
+            </p>
+            <p><a href="#tours-title">Viator</a>
+              <strong>A Tripadvisor company</strong>
+              ShoreDay may earn a commission on tour bookings.
+            </p>
+          </aside>
         </section>
         <GuideLinks labels={{
           "nassau-cash-or-card": "Cash or card? Budget for taxis, food and extras",
@@ -509,6 +533,7 @@ export default function Home() {
       </main>
       <footer>
         <div className="footer-links">
+          <Link href="/about">About ShoreDay</Link>
           <Link href="/shoreday-vs-shore-excursions">ShoreDay vs. a ship excursion</Link>
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms of Service</Link>
