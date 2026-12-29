@@ -37,6 +37,38 @@ describe("HeyCatch landing integration", () => {
     }
   });
 
+  it("opts out on Global Privacy Control", async () => {
+    vi.resetModules();
+    vi.stubGlobal("window", { location: new URL("https://shoredayapp.com") });
+    vi.stubGlobal("navigator", { globalPrivacyControl: true });
+    const init = vi.fn();
+    vi.doMock("@heycatch/sdk", () => ({ analytics: { init } }));
+    try {
+      await import("../instrumentation-client");
+      expect(init).toHaveBeenCalledWith(expect.objectContaining({ optOutCapturingByDefault: true }));
+    } finally {
+      vi.doUnmock("@heycatch/sdk");
+      vi.resetModules();
+    }
+  });
+
+  it("keeps the named conversion free of links, message content and private campaign data", () => {
+    const event = filterCapture({
+      event: "whatsapp_cta_click",
+      properties: {
+        utm_source: "instagram", utm_content: "i", utm_campaign: "heycatch",
+        utm_term: "private", utm_medium: "user@example.org",
+        $current_url: "https://shoredayapp.com/?email=private",
+        $session_id: "session", message: "private", phone: "123",
+        $set_once: { $initial_utm_source: "private", $initial_referrer: "https://wa.me/123?text=private" },
+      },
+    });
+    expect(event?.properties).toEqual({
+      utm_source: "instagram", utm_content: "i", utm_campaign: "heycatch",
+      $session_id: "session", $set_once: {},
+    });
+  });
+
   it("does not apply a previous page's campaign to a new one", () => {
     const location = new URL("https://shoredayapp.com/?utm_campaign=heycatch&utm_content=x");
     vi.stubGlobal("window", { location });

@@ -15,7 +15,7 @@ export default function PrivacyPolicy() {
       <BreadcrumbSchema title="Privacy Policy" path="/privacy" />
       <h1>ShoreDay Privacy Policy</h1>
       <p>
-        <strong>Last Updated: October 20, 2026</strong>
+        <strong>Last Updated: December 29, 2026</strong>
       </p>
       <p>
         This Privacy Notice for VMAManagement LLC (doing business as ShoreDay)
@@ -25,6 +25,7 @@ export default function PrivacyPolicy() {
         (&quot;Services&quot;), including when you:
       </p>
       <ul>
+        <li>Visit our website or follow a ShoreDay short link</li>
         <li>
           Download and use our mobile application (ShoreDay), or any other
           application of ours that links to this Privacy Notice
@@ -205,6 +206,14 @@ export default function PrivacyPolicy() {
           and message content are not sent through that event pipeline.
         </li>
         <li>
+          <strong>HeyCatch website analytics.</strong> We use HeyCatch to learn
+          which social posts and links bring people to ShoreDay, which pages
+          they visit and how often they click a WhatsApp button. This helps us
+          evaluate recommendations for improving the website. A click tells us
+          someone chose to open WhatsApp. It does not confirm that they sent a
+          message or paid for a plan.
+        </li>
+        <li>
           <strong>User Account Registration:</strong> Firebase Authentication
         </li>
         <li>
@@ -248,6 +257,24 @@ export default function PrivacyPolicy() {
         The website stores a random analytics identifier in your browser&apos;s
         local storage. The Nassau Survival Card signup form is provided by Kit,
         which processes the information you submit through that form.
+      </p>
+
+      <p>
+        HeyCatch uses browser storage for a random visitor ID and session
+        information. It can receive browser and device details, page paths,
+        referral domains, campaign tags from links and interactions such as
+        clicks. These identifiers can link visits from the same browser. We
+        do not give HeyCatch your account identity. We disable IP address
+        collection in HeyCatch, mask page text and element attributes, and
+        filter out unrelated query parameters and URL fragments.
+      </p>
+      <p>
+        We count WhatsApp button clicks as a separate event linked to your
+        visit. We exclude the button from automatic click capture. The event
+        does not include the destination link, your phone number, the prefilled
+        message or your chat content. You can clear site data in your browser
+        to remove stored identifiers. A new identifier may be created on a
+        later visit.
       </p>
 
       <h2>6. DO WE OFFER ARTIFICIAL INTELLIGENCE-BASED PRODUCTS?</h2>
@@ -326,8 +353,11 @@ export default function PrivacyPolicy() {
 
       <h2>12. CONTROLS FOR DO-NOT-TRACK FEATURES</h2>
       <p>
-        We do not currently respond to DNT browser signals or any other mechanism
-        that automatically communicates your choice not to be tracked online.
+        To opt out of HeyCatch website analytics, enable Do Not Track or
+        Global Privacy Control in a browser that supports it and reload the
+        site. This setting applies to HeyCatch. Our other services do not
+        currently respond to Do Not Track. Your choice does not affect access
+        to ShoreDay or WhatsApp.
       </p>
 
       <h2>13. DO UNITED STATES RESIDENTS HAVE SPECIFIC PRIVACY RIGHTS?</h2>

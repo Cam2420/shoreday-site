@@ -12,10 +12,10 @@
  *   2. Send a same-origin beacon to the internal sink (`/api/funnel-events`)
  *      using `navigator.sendBeacon`, falling back to `fetch(keepalive)`.
  *
- * IMPORTANT: the internal sink validates and acknowledges events but does NOT
- * durably store them. Durable reporting still requires an approved
- * provider/settings step later (no env vars or vendor scripts are added here).
+ *   3. Send only the named WhatsApp CTA conversion to HeyCatch.
+ * The internal sink forwards validated events when Mixpanel is configured.
  */
+import { analytics } from "@heycatch/sdk";
 import {
   createFunnelEvent,
   FUNNEL_EVENTS,
@@ -105,6 +105,16 @@ export function track(
     }
   }
   sendToInternalSink(event);
+
+  // HeyCatch joins the event to the landing session. Never forward the
+  // funnel payload, link, page query or WhatsApp prefill.
+  if (event.name === "whatsapp_cta_click") {
+    try {
+      analytics.trackEvent("whatsapp_cta_click");
+    } catch {
+      // A blocked SDK must not interrupt navigation or other analytics.
+    }
+  }
 }
 
 /** Forward to vendor hooks only when they already exist. Never injects a script. */

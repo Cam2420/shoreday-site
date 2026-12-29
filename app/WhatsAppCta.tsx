@@ -43,7 +43,9 @@ export default function WhatsAppCta({
       href={message ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}` : WHATSAPP_CHAT_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className={className}
+      // Exclude this link from HeyCatch's generic DOM capture. HomeAnalytics
+      // already emits the named conversion, including for keyboard activation.
+      className={`${className ?? ""} ph-no-capture`.trim()}
       data-analytics-event="whatsapp_click"
       data-analytics-surface={surface}
       data-wa-cta={watched ? "" : undefined}

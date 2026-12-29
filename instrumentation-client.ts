@@ -10,6 +10,8 @@ analytics.init({
   persistence: "localStorage",
   collectIp: false,
   respectDnt: true,
+  optOutCapturingByDefault:
+    "globalPrivacyControl" in navigator && navigator.globalPrivacyControl === true,
   maskAllText: true,
   maskAllElementAttributes: true,
   beforeSend: filterCapture,
