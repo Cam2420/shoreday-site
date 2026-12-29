@@ -21,6 +21,13 @@ export function utmPropsFromSearch(search: string): FunnelEventProperties {
   return props;
 }
 
+// HeyCatch cleans short-link UTMs after init, potentially before hydration.
+let initialLanding: { path: string; tags: FunnelEventProperties } | undefined;
+
+export function rememberLandingTags({ pathname, search }: Location) {
+  initialLanding = { path: pathname, tags: utmPropsFromSearch(search) };
+}
+
 /** Hostname-only referrer (e.g. "l.instagram.com"), or undefined if none or unparseable. */
 export function referrerHostFrom(referrer: string): string | undefined {
   if (!referrer) return undefined;
@@ -38,9 +45,12 @@ export function referrerHostFrom(referrer: string): string | undefined {
 export function landingContextProps(): FunnelEventProperties {
   if (typeof window === "undefined") return {};
   const host = referrerHostFrom(document.referrer);
+  const landing = initialLanding;
+  initialLanding = undefined; // Never carry campaign tags into a later navigation.
   return {
     page_path: window.location.pathname,
     ...(host ? { referrer_host: host } : {}),
+    ...(landing?.path === window.location.pathname ? landing.tags : {}),
     ...utmPropsFromSearch(window.location.search),
   };
 }

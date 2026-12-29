@@ -1,6 +1,18 @@
 import type { NextConfig } from "next";
 import { PAYMENT_LINK_URL, PREVIEW_BOT_UA } from "./lib/checkout";
 
+const CATCH_PLATFORMS = {
+  x: "x",
+  f: "facebook",
+  i: "instagram",
+  r: "reddit",
+  l: "linkedin",
+  t: "tiktok",
+  y: "youtube",
+  h: "threads",
+  p: "pinterest",
+};
+
 // Collect violations before enforcing resource restrictions. Keep the
 // framing and MIME protections active during the observation period.
 const reportPolicy = [
@@ -11,7 +23,7 @@ const reportPolicy = [
   "script-src 'self' 'unsafe-inline' https://www.redditstatic.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://*.tacdn.com https://*.reddit.com",
-  "connect-src 'self' https://*.reddit.com https://*.mixpanel.com",
+  "connect-src 'self' https://*.reddit.com https://*.mixpanel.com https://in.heycatch.ai",
   "report-uri /api/csp-report",
   "report-to csp",
 ].join("; ");
@@ -107,6 +119,17 @@ const nextConfig: NextConfig = {
         destination:
           "/?utm_source=instagram&utm_medium=social&utm_campaign=nassau_planner_bio#top",
         permanent: false,
+      },
+      // Reserve only single-character paths. Named channels must win over the fallback.
+      ...Object.entries(CATCH_PLATFORMS).map(([letter, platform]) => ({
+        source: `/${letter}`,
+        destination: `/?utm_source=${platform}&utm_campaign=heycatch&utm_content=${letter}`,
+        statusCode: 302 as const,
+      })),
+      {
+        source: "/:l([a-z0-9])",
+        destination: "/?utm_campaign=heycatch&utm_content=:l",
+        statusCode: 302,
       },
     ];
   },
