@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: lastModified.slice(0, 10),
   });
   return [
-    page("", "2026-12-15"), // Homepage video and offer, 2a7f1d9
+    page("", "2026-12-28"), // Homepage offer, support and pricing revision
     ...GUIDES.map((g) => page("/" + g.slug, g.dateModified)),
     ...SHIP_GUIDES.map((g) => page("/ships/" + g.slug, g.dateModified)),
     page("/concierge-terms", "2026-10-21"),

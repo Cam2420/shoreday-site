@@ -2,6 +2,7 @@ import Link from "next/link";
 import { GUIDES } from "@/data/guides";
 import { SHIP_GUIDES } from "@/data/ships";
 const LABELS: Record<string, string> = {
+  "shoreday-vs-shore-excursions": "ShoreDay vs. a ship excursion",
   "nassau-cruise-app": "One WhatsApp chat for Nassau",
   "nassau-cruise-port-walking-distance": "Walking from the cruise port",
   "nassau-all-aboard-time": "When to head back to the ship",

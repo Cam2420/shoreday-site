@@ -1536,6 +1536,26 @@
   gap: clamp(24px, 4vw, 56px);
   scroll-margin-top: 32px;
 }
+.marketing .perk-player { position: relative; }
+.marketing .perk-player button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.marketing .perk-player img { object-fit: cover; }
+.marketing .perk-player span {
+  position: relative;
+  background: #0b2937eb;
+  color: white;
+  border-radius: 99px;
+  padding: 12px 20px;
+  font-weight: 700;
+}
 .marketing .perk-film {
   display: block;
   width: 100%;
@@ -1552,4 +1572,65 @@
   .marketing .member-perk {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
+}
+
+.home-offer-preview .price-anchor,
+.home-offer-preview .founder-note {
+  max-width: 62ch;
+  line-height: 1.55;
+  margin: 0 0 .7rem;
+}
+.home-offer-preview .price-anchor {
+  font-weight: 700;
+  color: #185b63;
+  text-wrap: pretty;
+}
+.home-offer-preview .guest-stories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+.home-offer-preview .guest-stories figure {
+  margin: 0;
+  padding: 1.25rem;
+  border-radius: 18px;
+  background: white;
+}
+.home-offer-preview .guest-stories figcaption {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+.home-offer-preview .guest-stories span {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--aqua-mist);
+  margin-right: .5rem;
+}
+.home-offer-preview .hero h1 { text-wrap: balance; }
+.home-offer-preview .site-header a:not(.nav-cta),
+.home-offer-preview .ship-links a,
+.home-offer-preview .faq-policy-links a,
+.home-offer-preview footer a,
+.home-offer-preview .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.home-offer-preview .header-guide { min-width: 44px; }
+.home-offer-preview #price { scroll-margin-top: 12px; }
+@media (max-width: 720px) {
+  .home-offer-preview .wa-sticky-btn {
+    font-size: .88rem;
+    white-space: nowrap;
+  }
+  .home-offer-preview .wa-sticky-price { font-size: .78rem; }
+  .home-offer-preview a, .home-offer-preview summary { scroll-margin-bottom: 84px; }
+}
+@media (max-width: 360px) {
+  .home-offer-preview .site-header { gap: 9px; }
+  .home-offer-preview .wa-sticky-btn svg { display: none; }
+  .home-offer-preview .wa-sticky { gap: 6px; }
 }

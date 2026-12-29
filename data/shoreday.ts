@@ -12,7 +12,7 @@ export type Faq = { q: string; a: string };
 export const HOME_FAQ: Faq[] = [
   {
     q: "Is this AI, or a person?",
-    a: "Both. An automated assistant helps with your plan and questions. Type HUMAN for the founder, available daily 12–5 PM ET.",
+    a: "Both. An automated assistant helps with your plan and questions. Type HUMAN to reach Cam, ShoreDay’s founder, daily from 12–5 PM ET. Cam built ShoreDay to help cruise passengers decide what’s worth doing in the few hours they have in Nassau.",
   },
   {
     q: "What counts as a group?",

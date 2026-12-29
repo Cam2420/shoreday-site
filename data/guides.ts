@@ -596,6 +596,83 @@ export const GUIDES: Guide[] = [
     ],
     menu: true,
   },
+  {
+    slug: "shoreday-vs-shore-excursions",
+    datePublished: "2026-12-28T21:23:45-05:00",
+    dateModified: "2026-12-28T21:23:45-05:00",
+    title: "ShoreDay vs. a Ship Excursion in Nassau | ShoreDay",
+    description: "Compare a $9.99 ShoreDay plan with a Nassau ship excursion. See a family budget, what each option includes and who handles the trip back.",
+    "h1": "ShoreDay or a ship excursion in Nassau?",
+    keyword: "ShoreDay vs shore excursions",
+    eyebrow: "Two ways to spend your port day",
+    intro: "Want to swim until the kids get hungry, then walk back for lunch? Plan your own day. Want a boat trip with a set meeting point and a crew expecting you? Start with the excursion listing for your sailing.",
+    sections: [
+      {
+        title: "What does your money buy?",
+        paragraphs: [
+          "ShoreDay costs $9.99 once for your group for one Nassau port call. You get a personal plan in WhatsApp, a 17-page offline Playbook and chat help through your port day. Share your ship’s all-aboard time, budget and walking limits. You decide where to go, pay for each stop and arrange your own return.",
+          "A ship excursion buys a place on a particular outing through your cruise line. Read the description for the meeting point, start time, duration and what’s included. If the highlight is a boat ride, check how long you’ll spend on the water. A three-hour excursion can include a bus ride, a briefing and time to get everyone aboard.",
+          "Start with the one thing you’d be disappointed to miss. If that’s a seat on a particular boat, check availability with the operator or cruise line. A ShoreDay plan can help you work around a reservation. It can’t hold a seat for you."
+        ]
+      },
+      {
+        title: "What would a family of four spend?",
+        paragraphs: [
+          "Suppose two adults and two children want a morning at the beach. They’re happy to walk to Junkanoo Beach and eat lunch back aboard. They plan to rent two chairs. Using the $10–$15 per chair estimate in ShoreDay’s example chat, that’s $20–$30 for chairs. Add the $9.99 plan and the family spends $29.99–$39.99. Check the actual rental price before you settle in.",
+          "Now suppose the family decides to ride both ways and buy lunch ashore. For this exercise, give them a $50 round-trip transport budget and $60 for lunch. That brings their total to $139.99–$149.99. Those are spending allowances. Ask for a fare for all four riders and check whether your food bill includes taxes and gratuity.",
+          "On the excursion side, imagine a booking screen showing $50 per adult and $30 per child. Two adults cost $100 and two children cost $60, for a total of $160. These are sample prices. Look up your own sailing, enter each child’s age and check the final total before you compare.",
+          "Check the age bands, too. If one child needs an adult ticket in this example, the excursion total changes to $180. If a younger child can’t join at all, check whether the family would need to split up. That may settle the question before price does.",
+          "If the $160 includes the rides, chairs and lunch, the difference in the second example is only $10.01–$20.01 for the family. If lunch costs extra, add it to the excursion side too. If the outing includes something you couldn’t do on your own, decide how much that experience matters to you."
+        ]
+      },
+      {
+        title: "Who handles a delay on the way back?",
+        paragraphs: [
+          "On an independent day, you’re responsible for getting back aboard. Use the passenger all-aboard time the crew gives you for Nassau. Allow time for the port entrance, security and the walk to your gangway. Decide when to leave the last stop before you head out.",
+          "Here’s an example. For a 4:30 PM all-aboard, you might aim to be back at the pier at 3:30. If getting there takes 30 minutes, you need to be on your way at 3. If paying the check and getting a ride could take another 20 minutes, start at 2:40. Set your own alarms and adjust the allowances for your route.",
+          "With a ship excursion, ask your cruise line what it will do if the organized tour runs late. Royal Caribbean, for example, describes arrangements to rejoin the ship if a qualifying tour is delayed and the ship has to leave. Its policy distinguishes those tours from independent visits. Check your line’s terms before counting on any assistance.",
+          "Ask a separate question if you want to leave the group after the tour for lunch. Where does the organized outing end, and when do you take responsibility for the rest of the journey? Get an answer from your excursion desk before making that extra stop."
+        ],
+        source: {
+          label: "Read Royal Caribbean’s policy on delayed shore excursions",
+          url: "https://www.royalcaribbean.com/int/en/faq/questions/will-the-ship-wait-for-guests-on-a-shore-excursion"
+        }
+      },
+      {
+        title: "What if you’ve been to Nassau before?",
+        paragraphs: [
+          "Picture your last visit. You enjoyed the food at Arawak Cay but spent most of the afternoon waiting for the next stop on a group tour. This time you could choose lunch as the main event. Ask about the wait at the restaurant, set a time to request the bill and keep the rest of the afternoon open.",
+          "Or perhaps you walked around downtown last time and wished someone had explained the buildings you passed. A guided history excursion might earn its price even if the same streets are free to walk. Look for the name of the guide or operator, the sights you’ll enter and the amount of walking involved."
+        ]
+      },
+      {
+        title: "Do you need both?",
+        paragraphs: [
+          "If an excursion fills the hours you have ashore and takes care of the details you care about, you may already be set. If you have a single short walk in mind and know your way back, a free walking guide and your own alarms may be enough.",
+          "If your group wants to choose its own stops and you’re still working out how to fit them together, start with a free message. Try asking, “We have two kids and want a swim and a Bahamian lunch. What do you need from us to plan that around our ship?” You can ask how ShoreDay works before paying for a plan."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Does the $9.99 cover an excursion?",
+        a: "No. It covers planning and chat help for your group on one WhatsApp number. You pay separately for transport, admission, meals and tours."
+      },
+      {
+        q: "Can ShoreDay change a tour booking?",
+        a: "Contact whoever sold you the excursion about changes or refunds. Send ShoreDay the updated meeting point and times if you need to adjust your independent plans."
+      },
+      {
+        q: "Can I use the plan without data?",
+        a: "Save the plan and download the PDF while connected. New questions and replies need internet access."
+      }
+    ],
+    related: [
+      "nassau-cruise-port-walking-distance",
+      "nassau-all-aboard-time",
+      "nassau-cash-or-card"
+    ]
+  },
 ];
 export const guideBySlug = (slug: string) =>
   GUIDES.find((g) => g.slug === slug);

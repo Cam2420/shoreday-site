@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import HomeAnalytics from "./HomeAnalytics";
+import GuestProof from "@/components/marketing/GuestProof";
 import HomeFaq from "./HomeFaq";
 import StickyWhatsAppCta from "./StickyWhatsAppCta";
 import ShoreDayWordmark from "@/components/brand/ShoreDayWordmark";
@@ -67,6 +68,7 @@ export default function Home() {
         <Link href="/things-to-do-in-nassau" className="header-guide">
           Explore Nassau
         </Link>
+        <a className="header-guide" href="#price">Pricing</a>
         <WhatsAppCta surface="home_header" className="nav-cta" />
       </header>
       <main id="content">
@@ -88,7 +90,7 @@ export default function Home() {
               <p className="hero-eyebrow">
                 Your Nassau day. One chat away.
               </p>
-              <h1 id="home-title">Find out what fits in your Nassau port day.</h1>
+              <h1 id="home-title">First-time cruiser? See what fits in your Nassau port day.</h1>
               <p className="hero-human">
                 Get a personal plan around your interests, budget and ship’s
                 all-aboard time.
@@ -99,7 +101,7 @@ export default function Home() {
                 </WhatsAppCta>
                 <p className="hero-offer-price"><strong>$9.99 once for your whole group.</strong></p>
                 <p className="hero-offer-detail">
-                  Your plan + offline Playbook + chat help through your port day.
+                  Your plan + offline Playbook + chat help through your port day. <span lang="es">Se habla español.</span>
                 </p>
                 <p className="hero-offer-detail">Free to ask how it works.</p>
               </div>
@@ -107,7 +109,7 @@ export default function Home() {
                 One WhatsApp number · One Nassau port call. Activities, food and rides cost extra.
               </p>
               <p className="hero-offer-terms">
-                Automated assistance. Human help daily 12–5 PM ET.
+                Automated replies. Type HUMAN for Cam, our founder, daily 12–5 PM ET.
               </p>
             </div>
             <aside className="port-control" aria-labelledby="hero-offer-title">
@@ -128,6 +130,7 @@ export default function Home() {
           </div>
         </section>
         <div className="cruise-fit">
+          <p><strong>Been to Nassau before?</strong> Tell us what you’d skip this time and what you missed last time.</p>
           <p>{CRUISE_LINE_COPY}</p>
           <small>Independent. Not affiliated with any cruise line.</small>
         </div>
@@ -184,7 +187,7 @@ export default function Home() {
             </ol>
             <WhatsAppCta surface="home_one_chat" className="wa-button" />
             <p className="section-note">
-              Nassau only. Your ship’s official all-aboard time is final.
+              If your ship skips Nassau, this plan won’t fit your trip. Your ship’s official all-aboard time is final.
             </p>
           </div>
           <ChatPreview />
@@ -239,7 +242,7 @@ export default function Home() {
               className="wa-button"
               message="Hi ShoreDay, I want the Clear Boat Bahamas member deal"
             >
-              Save 15% with ShoreDay
+              Plan my day in WhatsApp
             </WhatsAppCta>
             <p className="text-center text-sm">
               <em>Get your discount code with ShoreDay Concierge for <span className="whitespace-nowrap">$9.99 per group.</span></em>
@@ -288,12 +291,10 @@ export default function Home() {
           <div className="section-heading">
             <p className="section-kicker">Choose your day with confidence</p>
             <h2 id="how-title">Walk off the ship with a plan.</h2>
-            <figure className="planning-quote">
-              <blockquote cite="https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/farm-management/farm-business-management/taking_stock_for_wildfire_recovery.pdf">
-                <p>“Good plans shape good decisions.”</p>
-              </blockquote>
-              <figcaption>— Lester R. Bittel</figcaption>
-            </figure>
+            <p className="section-lead">
+              Before you pay for a three-hour tour, ask how much time you’ll spend at the stop you care about.
+              If all you want is a swim at Junkanoo Beach and lunch, plan around those two stops.
+            </p>
           </div>
           <ol className="how-grid">
             <li>
@@ -334,11 +335,15 @@ export default function Home() {
           </div>
         </section>
 
+        <GuestProof />
         <ExploreNassau />
         <section className="price" id="price" aria-labelledby="price-title">
           <div className="price-head">
             <p className="section-kicker">One group. One Nassau port call.</p>
             <h2 id="price-title">$9.99 once. Your whole group.</h2>
+            <p className="price-anchor">
+              In our example, one beach chair costs $10–$15. For $9.99, your whole group gets a plan timed to your ship.
+            </p>
             <p className="price-lead">
               One payment. One WhatsApp number. Food, rides and tours are paid
               separately.
@@ -352,13 +357,13 @@ export default function Home() {
                 <li>A 17-page offline PDF kit.</li>
                 <li>
                   15% off ShoreDay’s flagship excursion, the Clear Boat Bahamas
-                  clear boat + swimming pigs tour.
+                  clear boat + swimming pigs tour. Partner offer listed since November 2026.
                 </li>
                 <li>Photo, video, PDF and voice-note questions.</li>
+                <li>Spanish answers available.</li>
                 <li>Help through the end of your Nassau port day.</li>
                 <li>
-                  Automated replies any time during access. Human help daily
-                  12–5 PM ET.
+                  Automated replies any time during access. Human help daily 12–5 PM ET.
                 </li>
               </ul>
             </div>
@@ -376,17 +381,22 @@ export default function Home() {
                 Planning guidance, with estimated times and recommendations.
                 Your ship’s official all-aboard time is final.
               </p>
+              <p>Pay through a Stripe link in WhatsApp. Enter your card details on the payment page. ShoreDay doesn’t store your full card number.</p>
               <Link href="/concierge-terms" className="text-link">
                 Read the Concierge Terms →
               </Link>
             </div>
           </div>
           <div className="price-cta">
-            <WhatsAppCta surface="home_pricing" className="wa-button" />
+            <p className="founder-note">
+              <strong>Cam, ShoreDay’s founder,</strong> built this service to help you decide what’s worth your time in Nassau.
+              Type <strong>HUMAN</strong> in WhatsApp to reach Cam daily from 12–5 PM ET.
+            </p>
+            <WhatsAppCta surface="home_pricing" className="wa-button">Get my plan – $9.99</WhatsAppCta>
           </div>
         </section>
-        {/* Real reviews may be added here after Cam supplies permission and original customer wording. No fabricated social proof. */}
         <GuideLinks labels={{
+          "nassau-cash-or-card": "Cash or card? Budget for taxis, food and extras",
           "nassau-all-aboard-time": "See how the timing works",
           "is-nassau-worth-getting-off-the-ship": "Find your reason to step ashore",
         }} />
@@ -499,6 +509,7 @@ export default function Home() {
       </main>
       <footer>
         <div className="footer-links">
+          <Link href="/shoreday-vs-shore-excursions">ShoreDay vs. a ship excursion</Link>
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms of Service</Link>
           <Link href="/concierge-terms">Concierge Terms</Link>
@@ -507,6 +518,8 @@ export default function Home() {
         <p className="footer-note">
           Independent planning service, not affiliated with any cruise line.
         </p>
+        <p>Cam founded ShoreDay to help cruise passengers make the most of a few hours in Nassau.</p>
+        <p><a href="#member-perk">Clear Boat Bahamas</a> · Partner offer listed since November 2026.</p>
         <p>&copy; 2026 VMAManagement LLC - ShoreDay. All rights reserved.</p>
       </footer>
 

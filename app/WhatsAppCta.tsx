@@ -29,7 +29,7 @@ export default function WhatsAppCta({
   className,
   icon = true,
   watched = true,
-  children = "Start in WhatsApp",
+  children = surface.startsWith("home_") ? "Plan my day in WhatsApp" : "Start in WhatsApp",
 }: {
   surface: string;
   message?: string;
