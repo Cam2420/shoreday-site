@@ -10,7 +10,7 @@ First-time cruiser? See what fits in your Nassau port day.
 
 **Subhead**
 
-Get a personal plan around your interests, budget and ship’s all-aboard time.
+Get a plan for your whole group based on your interests, budget and ship’s all-aboard time.
 
 **One-liner**
 

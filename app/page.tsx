@@ -92,18 +92,24 @@ export default function Home() {
               </p>
               <h1 id="home-title">First-time cruiser? See what fits in your Nassau port day.</h1>
               <p className="hero-human">
-                Get a personal plan around your interests, budget and ship’s
-                all-aboard time.
+                Get a plan for your whole group based on your interests, budget and ship’s all-aboard time.
               </p>
               <div className="hero-cta-stack">
                 <WhatsAppCta surface="home_hero" className="hero-primary-cta">
                   Plan my day in WhatsApp
                 </WhatsAppCta>
-                <p className="hero-offer-price"><strong>$9.99 once for your whole group.</strong></p>
+                <p className="hero-offer-price">
+                  <a href="#price" aria-label="$9.99 once for your whole group. See pricing and what’s included.">
+                    <strong>$9.99 once for your whole group.</strong>
+                  </a>
+                </p>
                 <p className="hero-offer-detail">
-                  Your plan + offline Playbook + chat help through your port day. <span lang="es">Se habla español.</span>
+                  Your plan + offline Playbook + chat help through your port day. Ask in any language.
                 </p>
                 <p className="hero-offer-detail">Free to ask how it works.</p>
+                <a href="#one-chat" className="hero-chat-link">
+                  Take a look inside the chat ↓
+                </a>
               </div>
               <p className="hero-offer-terms">
                 One WhatsApp number · One Nassau port call. Activities, food and rides cost extra.
@@ -112,25 +118,11 @@ export default function Home() {
                 Automated replies. Type HUMAN for Cam, our founder, daily 12–5 PM ET.
               </p>
             </div>
-            <aside className="port-control" aria-labelledby="hero-offer-title">
-              <h2 id="hero-offer-title" className="port-control-kicker">Example WhatsApp plan</h2>
-              <Image
-                className="plan-preview"
-                src="/images/shoreday/chat/example-plan.png"
-                width={574}
-                height={434}
-                sizes="(max-width: 375px) 76vw, 360px"
-                loading="eager"
-                alt="Example plan. Walk to Junkanoo Beach at 9:30 AM. Leave the last stop by 3 PM to reach the pier by 3:30 PM for a 4:30 PM all-aboard."
-              />
-              <a href="#one-chat" className="text-link">
-                Take a look inside the chat ↓
-              </a>
-            </aside>
           </div>
         </section>
         <div className="cruise-fit">
-          <p><strong>Been to Nassau before?</strong> Tell us what you’d skip this time and what you missed last time.</p>
+          <p><strong>Been to Nassau before?</strong> Tell us what you’d skip this time and what you missed last time.
+            If you’ve already done the beach, ask for a walk to Queen’s Staircase and time for lunch before heading back.</p>
           <p>{CRUISE_LINE_COPY}</p>
           <small>Independent. Not affiliated with any cruise line.</small>
         </div>
@@ -302,8 +294,8 @@ export default function Home() {
             <p className="section-kicker">Choose your day with confidence</p>
             <h2 id="how-title">Walk off the ship with a plan.</h2>
             <p className="section-lead">
-              Before you pay for a three-hour tour, ask how much time you’ll spend at the stop you care about.
-              If all you want is a swim at Junkanoo Beach and lunch, plan around those two stops.
+              Worried about paying for a tourist trap? Ask how much of a three-hour tour goes to transfers and shopping stops.
+              If you just want a swim at Junkanoo Beach and lunch, plan around those two stops.
             </p>
           </div>
           <ol className="how-grid">
@@ -350,6 +342,8 @@ export default function Home() {
           <div className="price-head">
             <p className="section-kicker">One group. One Nassau port call.</p>
             <h2 id="price-title">$9.99 once. Your whole group.</h2>
+            {/* A concierge promotion belongs here only once its terms and Stripe checkout are verified.
+                The Clear Boat discount applies to the tour alone. */}
             <p className="price-anchor">
               In our example, one beach chair costs $10–$15. For $9.99, your whole group gets a plan timed to your ship.
             </p>
@@ -369,7 +363,7 @@ export default function Home() {
                   clear boat + swimming pigs tour. Partner offer listed since November 2026.
                 </li>
                 <li>Photo, video, PDF and voice-note questions.</li>
-                <li>Spanish answers available.</li>
+                <li>Ask questions in any language.</li>
                 <li>Help through the end of your Nassau port day.</li>
                 <li>
                   Automated replies any time during access. Human help daily 12–5 PM ET.

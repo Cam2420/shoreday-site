@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: lastModified.slice(0, 10),
   });
   return [
-    page("", "2026-12-28"), // Homepage offer, support and pricing revision
+    page("", "2026-12-29"), // Homepage offer, support and pricing revision
     page("/about", "2026-12-28"),
     page("/author/cam", "2026-12-28"),
     ...GUIDES.map((g) => page("/" + g.slug, g.dateModified)),

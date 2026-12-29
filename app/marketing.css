@@ -1664,48 +1664,33 @@
   text-underline-offset: 3px;
   font-weight: 700;
 }
-.home-offer-preview .hero .port-control {
-  display: block;
-  padding: 18px 14px 6px;
-  max-width: 400px;
-  background: #efeae2;
+.home-offer-preview .hero-offer-price a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
 }
-.home-offer-preview .port-control .port-control-kicker {
-  line-height: 1.4;
-  font-family: inherit;
-  font-size: .77rem;
-  font-weight: 800;
-  text-align: center;
-  margin: 0 0 12px;
+.home-offer-preview .hero-chat-link {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  min-height: 44px;
+  font-size: .94rem;
+  font-weight: 700;
+  color: #fffaf2;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.home-offer-preview .plan-preview {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-}
-.home-offer-preview .port-control .text-link {
-  display: flex;
-  justify-content: center;
-  margin: 0;
+.home-offer-preview .hero-chat-link:hover { color: #d8efde; }
+.home-offer-preview .hero-chat-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 @media (max-width: 860px) {
-  .home-offer-preview .hero-media { height: 76px; }
-  .home-offer-preview .hero-cta-stack { display: contents; }
-  .home-offer-preview .hero .hero-offer-price { margin: 10px 0 14px; }
-  .home-offer-preview .hero .hero-offer-detail { order: 1; margin: 5px 0; }
-  .home-offer-preview .hero-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-  }
-  .home-offer-preview .hero-text-content { display: contents; }
-  .home-offer-preview .hero .port-control {
-    width: 100%;
-    max-width: 345px;
-    margin: 0 auto .5rem;
-    padding: 12px 7px 0;
-    border-radius: 14px;
-  }
-  .home-offer-preview .hero .hero-offer-terms { order: 2; }
+  .home-offer-preview .hero-media { height: 108px; }
+  .home-offer-preview .hero .hero-cta-stack { gap: 5px; margin-bottom: 0; }
+  .home-offer-preview .hero .hero-human { text-wrap: balance; }
 }

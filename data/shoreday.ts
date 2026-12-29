@@ -55,7 +55,7 @@ export const HOME_FAQ: Faq[] = [
   },
   {
     q: "Can I use voice notes?",
-    a: "Yes. ShoreDay replies in voice when you send a voice note first or ask for one. You can also write in Spanish.",
+    a: "Yes. ShoreDay replies in voice when you send a voice note first or ask for one. You can also write in any language.",
   },
   {
     q: "How are my photos and voice notes handled?",
