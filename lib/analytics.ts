@@ -15,6 +15,7 @@
  *   3. Send only the named WhatsApp CTA conversion to HeyCatch.
  * The internal sink forwards validated events when Mixpanel is configured.
  */
+import { allows } from "./consent";
 import { analytics } from "@heycatch/sdk";
 import {
   createFunnelEvent,
@@ -31,14 +32,11 @@ const INTERNAL_SINK = "/api/funnel-events";
 // server-side as the Mixpanel distinct_id. It is random and carries NO PII — never
 // an email, name, or any user-entered value.
 const ANON_ID_STORAGE_KEY = "shoreday_anon_id";
-let cachedAnonymousId: string | undefined;
 
 function getAnonymousId(): string | undefined {
-  if (cachedAnonymousId) return cachedAnonymousId;
   try {
     const existing = window.localStorage.getItem(ANON_ID_STORAGE_KEY);
     if (existing) {
-      cachedAnonymousId = existing;
       return existing;
     }
     const generated =
@@ -46,7 +44,6 @@ function getAnonymousId(): string | undefined {
         ? crypto.randomUUID()
         : `anon-${Math.random().toString(36).slice(2)}-${Date.now().toString(36)}`;
     window.localStorage.setItem(ANON_ID_STORAGE_KEY, generated);
-    cachedAnonymousId = generated;
     return generated;
   } catch {
     // Storage blocked (e.g. private mode / disabled cookies). Proceed without an
@@ -94,16 +91,17 @@ export function track(
     return;
   }
 
-  forwardToVendors(event);
   // Forward only the original click event, not its cross-page alias. Do not
   // send destination URLs, message text, attribution fields, or customer data.
-  if (event.name === "whatsapp_click") {
+  if (event.name === "whatsapp_click" && allows("reddit")) {
     try {
       window.rdt?.("track", "Custom", { customEventName: "WhatsAppClick" });
     } catch {
       // A blocked or failing pixel must not interrupt WhatsApp navigation.
     }
   }
+  if (!allows("analytics")) return;
+  forwardToVendors(event);
   sendToInternalSink(event);
 
   // HeyCatch joins the event to the landing session. Never forward the

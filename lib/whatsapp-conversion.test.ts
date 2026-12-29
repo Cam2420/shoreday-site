@@ -11,7 +11,7 @@ afterEach(() => {
 
 it("counts only the existing CTA event in HeyCatch and keeps both Mixpanel events", async () => {
   const sendBeacon = vi.fn(() => true);
-  vi.stubGlobal("window", {});
+  vi.stubGlobal("window", { localStorage: { getItem: () => "both" }, });
   vi.stubGlobal("navigator", { sendBeacon });
   track("whatsapp_click", { surface: "home_hero" });
   track("whatsapp_cta_click", { page: "/", position: "home_hero" });
@@ -26,7 +26,7 @@ it("counts only the existing CTA event in HeyCatch and keeps both Mixpanel event
 });
 
 it("still sends each existing beacon when HeyCatch is blocked", () => {
-  vi.stubGlobal("window", {});
+  vi.stubGlobal("window", { localStorage: { getItem: () => "both" }, });
   vi.stubGlobal("navigator", { sendBeacon: vi.fn(() => true) });
   vi.mocked(analytics.trackEvent).mockImplementationOnce(() => { throw new Error("blocked"); });
   track("whatsapp_cta_click");

@@ -4,7 +4,7 @@ import { track } from "./analytics";
 const rdt = vi.fn();
 beforeEach(() => {
   vi.clearAllMocks();
-  vi.stubGlobal("window", { rdt });
+  vi.stubGlobal("window", { localStorage: { getItem: () => "both" },  rdt });
   vi.stubGlobal("navigator", { sendBeacon: vi.fn(() => true) });
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -19,9 +19,9 @@ it("sends one named click without forwarding properties or the companion event",
 });
 
 it("continues safely if the pixel is absent or throws", () => {
-  vi.stubGlobal("window", {});
+  vi.stubGlobal("window", { localStorage: { getItem: () => "both" }, });
   expect(() => track("whatsapp_click")).not.toThrow();
-  vi.stubGlobal("window", { rdt: () => { throw new Error("blocked"); } });
+  vi.stubGlobal("window", { localStorage: { getItem: () => "both" },  rdt: () => { throw new Error("blocked"); } });
   expect(() => track("whatsapp_click")).not.toThrow();
   expect(navigator.sendBeacon).toHaveBeenCalledTimes(2);
 });

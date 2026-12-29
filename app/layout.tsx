@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Hanken_Grotesk, Fraunces } from "next/font/google";
+import PrivacyChoices from "@/components/PrivacyChoices";
 import RedditPixel from "@/components/RedditPixel";
 import "./globals.css";
 
@@ -51,6 +52,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <body>
+        <PrivacyChoices />
         <RedditPixel />
         {children}
       </body>

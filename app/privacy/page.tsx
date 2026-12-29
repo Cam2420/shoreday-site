@@ -1,3 +1,4 @@
+import PrivacyChoices from "@/components/PrivacyChoices";
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbSchema, WebPageSchema } from "@/components/marketing/StructuredData";
 import { MEDIA_PRIVACY_COPY } from "@/data/shoreday";
@@ -247,20 +248,29 @@ export default function PrivacyPolicy() {
         </li>
       </ul>
 
-      <h2>5. DO WE USE COOKIES AND OTHER TRACKING TECHNOLOGIES?</h2>
+      <h2 id="choices">5. DO WE USE COOKIES AND OTHER TRACKING TECHNOLOGIES?</h2>
       <p>
         We may use cookies and similar tracking technologies (like web beacons and
         pixels) to gather information when you interact with our Services, maintain
         security, prevent crashes, and fix bugs.
       </p>
       <p>
-        The website stores a random analytics identifier in your browser&apos;s
+        Optional website tracking is off until you choose. You can allow
+        HeyCatch and Mixpanel analytics separately from Reddit ad measurement.
+        If you allow Reddit, its pixel receives page visits and WhatsApp button
+        clicks and may use cookies and device identifiers to measure ads. You
+        can change your choices below at any time. Your choice is saved in this
+        browser when storage is available. Clearing site data resets it.
+      </p>
+      <PrivacyChoices settings />
+      <p>
+        When you allow analytics, the website stores a random analytics identifier in your browser&apos;s
         local storage. The Nassau Survival Card signup form is provided by Kit,
         which processes the information you submit through that form.
       </p>
 
       <p>
-        HeyCatch uses browser storage for a random visitor ID and session
+        With your permission, HeyCatch uses browser storage for a random visitor ID and session
         information. It can receive browser and device details, page paths,
         referral domains, campaign tags from links and interactions such as
         clicks. These identifiers can link visits from the same browser. We
@@ -353,11 +363,11 @@ export default function PrivacyPolicy() {
 
       <h2>12. CONTROLS FOR DO-NOT-TRACK FEATURES</h2>
       <p>
-        To opt out of HeyCatch website analytics, enable Do Not Track or
-        Global Privacy Control in a browser that supports it and reload the
-        site. This setting applies to HeyCatch. Our other services do not
-        currently respond to Do Not Track. Your choice does not affect access
-        to ShoreDay or WhatsApp.
+        We keep website analytics and Reddit ad measurement off when your
+        browser sends Do Not Track or Global Privacy Control. Reload after
+        changing your browser settings. You can also withdraw permission in
+        {" "}<a href="#choices">section 5</a>. This stops future tracking and
+        does not affect access to ShoreDay or WhatsApp.
       </p>
 
       <h2>13. DO UNITED STATES RESIDENTS HAVE SPECIFIC PRIVACY RIGHTS?</h2>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { allows, choice, subscribe } from "@/lib/consent";
+import { useEffect, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { track } from "@/lib/analytics";
 import { landingContextProps } from "@/lib/attribution";
@@ -24,13 +25,16 @@ const EVENT_NAMES = new Set<string>(FUNNEL_EVENTS);
  */
 export default function HomeAnalytics() {
   const pathname = usePathname();
+  const enabled = allows("analytics", useSyncExternalStore(subscribe, choice, () => null));
   useEffect(() => {
-    track("landing_view", {
-      port: "nassau",
-      source: pathname === "/" ? "home" : "guide",
-      surface: pathname === "/" ? "home_page" : "guide_page",
-      ...landingContextProps(),
-    });
+    if (enabled) {
+      track("landing_view", {
+        port: "nassau",
+        source: pathname === "/" ? "home" : "guide",
+        surface: pathname === "/" ? "home_page" : "guide_page",
+        ...landingContextProps(),
+      });
+    }
 
     function onClick(e: MouseEvent) {
       const target = e.target as HTMLElement | null;
@@ -59,7 +63,7 @@ export default function HomeAnalytics() {
 
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, [pathname]);
+  }, [pathname, enabled]);
 
   return null;
 }

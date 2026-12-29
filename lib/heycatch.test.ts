@@ -19,7 +19,7 @@ describe("HeyCatch landing integration", () => {
       utm_term: "beach",
     };
     const location = new URL("https://shoredayapp.com/?email=private&" + new URLSearchParams(tags));
-    vi.stubGlobal("window", { location });
+    vi.stubGlobal("window", { addEventListener: vi.fn(), localStorage: { getItem: () => "analytics" }, location });
     vi.stubGlobal("document", { referrer: "https://www.tiktok.com/profile" });
     const init = vi.fn(() => { location.search = "?email=private"; });
     vi.doMock("@heycatch/sdk", () => ({ analytics: { init } }));
@@ -39,13 +39,13 @@ describe("HeyCatch landing integration", () => {
 
   it("opts out on Global Privacy Control", async () => {
     vi.resetModules();
-    vi.stubGlobal("window", { location: new URL("https://shoredayapp.com") });
+    vi.stubGlobal("window", { addEventListener: vi.fn(), location: new URL("https://shoredayapp.com") });
     vi.stubGlobal("navigator", { globalPrivacyControl: true });
     const init = vi.fn();
     vi.doMock("@heycatch/sdk", () => ({ analytics: { init } }));
     try {
       await import("../instrumentation-client");
-      expect(init).toHaveBeenCalledWith(expect.objectContaining({ optOutCapturingByDefault: true }));
+      expect(init).not.toHaveBeenCalled();
     } finally {
       vi.doUnmock("@heycatch/sdk");
       vi.resetModules();
@@ -71,7 +71,7 @@ describe("HeyCatch landing integration", () => {
 
   it("does not apply a previous page's campaign to a new one", () => {
     const location = new URL("https://shoredayapp.com/?utm_campaign=heycatch&utm_content=x");
-    vi.stubGlobal("window", { location });
+    vi.stubGlobal("window", { addEventListener: vi.fn(), location });
     vi.stubGlobal("document", { referrer: "" });
     rememberLandingTags(window.location);
     location.href = "https://shoredayapp.com/about?utm_source=share";
@@ -80,7 +80,7 @@ describe("HeyCatch landing integration", () => {
 
   it("keeps the short-link campaign and strips private URL and click data", () => {
     const origin = "https://shoredayapp.com";
-    vi.stubGlobal("window", { location: { origin } });
+    vi.stubGlobal("window", { addEventListener: vi.fn(), location: { origin } });
     const campaign = origin + "/?utm_source=x&utm_campaign=heycatch&utm_content=x";
     const event = filterCapture({
       event: "$autocapture",
